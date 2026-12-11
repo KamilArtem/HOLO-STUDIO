@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167 64" width="167" height="64" fill="none">
+  <!-- Bespoke incised architectural wordmark: h o l o (100% custom vector paths, zero external fonts) -->
+  <!-- h: subtle lapidary flared stem + sculpted shoulder with optical ink-trap -->
+  <path d="M 11.5 10 L 20.2 10 C 19.7 17.5 19.6 22.5 19.6 25.8 C 22.4 22.9 26.8 22.0 32.0 22.0 C 42.2 22.0 49.4 27.4 49.6 36.6 C 49.7 43.0 49.8 48.0 50.2 52 H 41.5 C 41.9 48.0 42.0 43.2 42.0 37.0 C 42.0 30.8 38.4 27.6 32.2 27.6 C 25.4 27.6 19.6 31.8 19.6 38.8 C 19.6 44.2 19.7 48.4 20.2 52 H 11.5 C 12.0 45.0 12.2 38.0 12.2 31.0 C 12.2 24.0 12.0 17.0 11.5 10 Z" fill="#111111"/>
+  <!-- o (1): taut architectural squircle + high-contrast -15 deg optical counter -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M 75.5 22.0 C 87.2 22.0 94.0 27.8 94.0 37.25 C 94.0 46.7 87.2 52.5 75.5 52.5 C 63.8 52.5 57.0 46.7 57.0 37.25 C 57.0 27.8 63.8 22.0 75.5 22.0 Z M 72.86 27.40 A 9.4 10.2 -15 1 0 78.14 47.10 A 9.4 10.2 -15 1 0 72.86 27.40 Z" fill="#111111"/>
+  <!-- l: matching lapidary flared vertical stem -->
+  <path d="M 101.8 10 H 110.5 C 110.0 17.0 109.9 24.0 109.9 31.0 C 109.9 38.0 110.0 45.0 110.5 52 H 101.8 C 102.3 45.0 102.5 38.0 102.5 31.0 C 102.5 24.0 102.3 17.0 101.8 10 Z" fill="#111111"/>
+  <!-- o (2): matching squircle + -15 deg optical counter -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M 136.5 22.0 C 148.2 22.0 155.0 27.8 155.0 37.25 C 155.0 46.7 148.2 52.5 136.5 52.5 C 124.8 52.5 118.0 46.7 118.0 37.25 C 118.0 27.8 124.8 22.0 136.5 22.0 Z M 133.86 27.40 A 9.4 10.2 -15 1 0 139.14 47.10 A 9.4 10.2 -15 1 0 133.86 27.40 Z" fill="#111111"/>
+</svg>

@@ -1,0 +1,113 @@
+---
+// Silky Interactive Mesh Gradient + Tactile Film Grain (Hero Only — Zero Lines)
+---
+
+<div class="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F7F4EF]" aria-hidden="true">
+  <!-- Interactive Smooth Mesh Gradient Canvas -->
+  <canvas id="hero-mesh-canvas" class="absolute inset-0 h-full w-full"></canvas>
+
+  <!-- Subtle Tactile Paper/Film Grain (prevents gradient banding, adds editorial depth) -->
+  <div
+    class="absolute inset-0 opacity-[0.04] mix-blend-multiply"
+    style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"
+  ></div>
+
+  <!-- Soft Bright Center Readability Veil behind HOLO -->
+  <div
+    class="absolute inset-0"
+    style="background: radial-gradient(ellipse 72% 58% at 50% 48%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 78%);"
+  ></div>
+
+  <!-- Crisp top header hairline -->
+  <div class="absolute inset-x-0 top-[96px] h-[1px] bg-ink/[0.08] sm:top-[108px]"></div>
+</div>
+
+<script>
+  const meshCanvas = document.getElementById('hero-mesh-canvas') as HTMLCanvasElement | null;
+
+  if (meshCanvas) {
+    const ctx = meshCanvas.getContext('2d', { alpha: false });
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let w = 0;
+    let h = 0;
+    let t = 0;
+
+    const mouse = { x: 0.5, y: 0.48, tx: 0.5, ty: 0.48 };
+
+    // Lush, harmonious holographic-pearl palette (zero harsh neon, zero dark mud)
+    const blobs = [
+      { bx: 0.22, by: 0.30, rx: 0.55, ry: 0.55, sx: 0.14, sy: 0.11, sp: 0.7, ph: 0.0, color: 'rgba(176, 226, 208, 0.85)' }, // Mineral Mint
+      { bx: 0.78, by: 0.28, rx: 0.52, ry: 0.52, sx: 0.12, sy: 0.14, sp: 0.6, ph: 1.4, color: 'rgba(184, 212, 248, 0.85)' }, // Sky Ice
+      { bx: 0.68, by: 0.74, rx: 0.56, ry: 0.50, sx: 0.15, sy: 0.10, sp: 0.8, ph: 2.8, color: 'rgba(244, 212, 184, 0.88)' }, // Warm Champagne
+      { bx: 0.26, by: 0.72, rx: 0.50, ry: 0.50, sx: 0.11, sy: 0.13, sp: 0.65, ph: 4.1, color: 'rgba(242, 208, 204, 0.78)' }, // Soft Rose Sand
+      { bx: 0.50, by: 0.48, rx: 0.48, ry: 0.44, sx: 0.08, sy: 0.08, sp: 0.5, ph: 5.2, color: 'rgba(255, 253, 249, 0.92)' }, // Luminous Pearl Core
+    ];
+
+    function resize() {
+      const rect = meshCanvas!.parentElement?.getBoundingClientRect();
+      // Render at lower internal resolution for silky-smooth blur & 60fps
+      w = Math.max(Math.floor((rect?.width || window.innerWidth) * 0.35), 240);
+      h = Math.max(Math.floor((rect?.height || window.innerHeight) * 0.35), 240);
+      meshCanvas!.width = w;
+      meshCanvas!.height = h;
+      if (prefersReduced) draw();
+    }
+
+    function draw() {
+      if (!ctx) return;
+
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+      // Warm alabaster base
+      ctx.fillStyle = '#F7F4EF';
+      ctx.fillRect(0, 0, w, h);
+
+      const maxDim = Math.max(w, h);
+      const offsetX = (mouse.x - 0.5) * 0.12;
+      const offsetY = (mouse.y - 0.5) * 0.12;
+
+      for (let i = 0; i < blobs.length; i++) {
+        const b = blobs[i];
+        const cx = (b.bx + Math.sin(t * b.sp + b.ph) * b.sx + offsetX * (i % 2 === 0 ? 1 : -0.7)) * w;
+        const cy = (b.by + Math.cos(t * b.sp * 0.85 + b.ph) * b.sy + offsetY * (i % 2 === 0 ? 1 : -0.7)) * h;
+        const rad = maxDim * b.rx;
+
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        grad.addColorStop(0, b.color);
+        grad.addColorStop(0.55, b.color.replace(/[\d.]+\)$/, '0.32)'));
+        grad.addColorStop(1, b.color.replace(/[\d.]+\)$/, '0)'));
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+
+    function loop() {
+      t += 0.012;
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = meshCanvas!.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && e.clientY <= rect.bottom) {
+          mouse.tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          mouse.ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        }
+      },
+      { passive: true }
+    );
+
+    const ro = new ResizeObserver(() => resize());
+    if (meshCanvas.parentElement) ro.observe(meshCanvas.parentElement);
+
+    resize();
+    if (!prefersReduced) {
+      requestAnimationFrame(loop);
+    }
+  }
+</script>

@@ -1,0 +1,124 @@
+---
+import { getInsightPosts } from '../lib/sanity';
+
+const posts = await getInsightPosts();
+---
+
+<div id="insights-stage" data-insights-root class="w-full">
+  <!-- Top Header Row: [INSIGHTS] + H2 on Left, Arrow Controls on Right -->
+  <div data-reveal style="--reveal-delay: 0ms" class="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+    <div class="max-w-[600px]">
+      <h6 class="text-ink">
+        [INSIGHTS]
+      </h6>
+      <h2 id="insights-heading" class="mt-4 text-ink">
+        Practical notes for clinics before rebuilding.
+      </h2>
+    </div>
+
+    <!-- Square Prev / Next Arrow Buttons -->
+    <div class="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        data-insights-prev
+        aria-label="Previous insight"
+        class="flex h-11 w-11 items-center justify-center rounded-sm border border-ink/20 bg-transparent text-ink transition-all duration-300 ease-expo-out hover:border-ink hover:bg-ink hover:text-canvas active:scale-95"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M10.5 3.5L6 8L10.5 12.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-insights-next
+        aria-label="Next insight"
+        class="flex h-11 w-11 items-center justify-center rounded-sm border border-ink/20 bg-transparent text-ink transition-all duration-300 ease-expo-out hover:border-ink hover:bg-ink hover:text-canvas active:scale-95"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M5.5 3.5L10 8L5.5 12.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Horizontal Card Track (3 visible + 4th peeking on desktop) -->
+  <div
+    data-reveal
+    style="--reveal-delay: 110ms"
+    data-insights-track
+    class="mt-14 flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mt-20"
+  >
+    {posts.map((post) => (
+      <a
+        href={`/insights/${post.slug}`}
+        data-insight-card
+        class="group flex min-h-[340px] min-w-[84%] shrink-0 snap-start flex-col justify-between bg-[#E6E5E0] p-7 transition-all duration-300 ease-expo-out hover:-translate-y-0.5 hover:bg-[#DFDDD7] sm:min-w-[46%] sm:p-8 lg:min-w-[31.2%]"
+      >
+        <div>
+          <!-- Square Emerald Icon Badge -->
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-[#34D399]/40 text-ink transition-colors duration-300 group-hover:bg-[#34D399]/65">
+            {post.category === 'speed' && (
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M9.5 2.5L4 10H9L8.5 15.5L14 8H9L9.5 2.5Z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+            {post.category === 'seo' && (
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="8" cy="8" r="5" />
+                <path d="M12 12L15.5 15.5" stroke-linecap="round" />
+              </svg>
+            )}
+            {post.category === 'ai' && (
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M9 2.5L10.6 7.4L15.5 9L10.6 10.6L9 15.5L7.4 10.6L2.5 9L7.4 7.4L9 2.5Z" stroke-linejoin="round" />
+              </svg>
+            )}
+            {post.category === 'conversion' && (
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M4.5 13.5L13.5 4.5M13.5 4.5H6.5M13.5 4.5V11.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+          </span>
+
+          <h4 class="mt-6 text-[1.4rem] leading-[1.22] tracking-[-0.02em] text-ink">
+            {post.title}
+          </h4>
+        </div>
+
+        <div class="mt-12">
+          <p class="text-[1rem] leading-[1.5] text-ink/75">
+            {post.excerpt}
+          </p>
+          <div class="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-xs font-medium uppercase tracking-[0.06em] text-muted">
+            <span>{post.readTime}</span>
+            <span class="inline-flex items-center gap-1.5 text-ink transition-transform duration-300 ease-expo-out group-hover:translate-x-1">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3.5 8H12.5M8.5 4L12.5 8L8.5 12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  const insightsRoot = document.querySelector<HTMLElement>('[data-insights-root]');
+  if (insightsRoot) {
+    const track = insightsRoot.querySelector<HTMLElement>('[data-insights-track]');
+    const prevBtn = insightsRoot.querySelector<HTMLButtonElement>('[data-insights-prev]');
+    const nextBtn = insightsRoot.querySelector<HTMLButtonElement>('[data-insights-next]');
+
+    function scrollByCard(direction: number) {
+      if (!track) return;
+      const firstCard = track.querySelector<HTMLElement>('[data-insight-card]');
+      const step = firstCard ? firstCard.offsetWidth + 20 : 380;
+      track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+
+    prevBtn?.addEventListener('click', () => scrollByCard(-1));
+    nextBtn?.addEventListener('click', () => scrollByCard(1));
+  }
+</script>

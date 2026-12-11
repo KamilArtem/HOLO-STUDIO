@@ -1,0 +1,225 @@
+---
+const rows = [
+  {
+    label: '90+ Mobile Speed Guarantee',
+    tip: 'We test your live site with Google PageSpeed on mobile and guarantee a score of 90 or higher.',
+    typical: { type: 'text', value: 'None' },
+    agency: { type: 'text', value: 'Rarely' },
+    holo: { type: 'check' },
+  },
+  {
+    label: 'Lightweight Custom Code',
+    tip: 'Clean static pages with no heavy plugins or slow page builders weighing down 4G mobile.',
+    typical: { type: 'text', value: 'Bloated theme' },
+    agency: { type: 'text', value: 'Page builder' },
+    holo: { type: 'check' },
+  },
+  {
+    label: 'Doctor & Clinic Search Data',
+    tip: 'Structured clinic and specialist details so Google can verify your practice and locations.',
+    typical: { type: 'text', value: 'Often missing' },
+    agency: { type: 'text', value: 'Basic' },
+    holo: { type: 'check' },
+  },
+  {
+    label: 'Structured for ChatGPT & AI',
+    tip: 'Clear treatment answers and verified practice info formatted for AI search tools.',
+    typical: { type: 'text', value: 'Often missing' },
+    agency: { type: 'text', value: 'Rarely' },
+    holo: { type: 'check' },
+  },
+  {
+    label: 'Dedicated Treatment & City Pages',
+    tip: 'Individual pages for each procedure and city instead of one generic treatments list.',
+    typical: { type: 'text', value: 'Often missing' },
+    agency: { type: 'text', value: 'Extra fee' },
+    holo: { type: 'check' },
+  },
+  {
+    label: 'One Tap Mobile Consultation',
+    tip: 'A persistent booking action on mobile so patients can enquire from any page.',
+    typical: { type: 'text', value: 'Often buried' },
+    agency: { type: 'text', value: 'Varies' },
+    holo: { type: 'check' },
+  },
+  {
+    label: 'Pay Half Only After 90+ Speed',
+    tip: '50% upfront to start, and the remaining 50% only after your live site scores 90+.',
+    typical: { type: 'text', value: 'None' },
+    agency: { type: 'text', value: 'None' },
+    holo: { type: 'check' },
+  },
+];
+---
+
+<div
+  id="benchmark-table"
+  data-bench-table
+  class="mt-20 w-full overflow-x-auto pb-2 lg:mt-28 lg:overflow-visible"
+>
+  <div class="relative min-w-[640px] w-full">
+    <!-- Highlighted Dark Column Backdrop (HOLO Build - Last Column) -->
+    <div
+      data-holo-pillar
+      aria-hidden="true"
+      class="pointer-events-none absolute top-0 bottom-0 left-[79%] w-[21%] translate-y-4 rounded-2xl bg-ink opacity-0 shadow-[0_24px_60px_rgba(17,17,17,0.16)] transition-all duration-700 ease-expo-out"
+    ></div>
+
+    <!-- Header Row -->
+    <div
+      data-bench-row
+      style="--row-delay: 0ms"
+      class="relative z-10 grid grid-cols-[37%_21%_21%_21%] items-end pb-7 opacity-0 translate-y-3 transition-all duration-500 ease-expo-out"
+    >
+      <div class="pr-6">
+        <h3 class="text-ink">
+          How clinic builds compare
+        </h3>
+        <p class="mt-1.5 text-muted">
+          What changes when speed and search come first.
+        </p>
+      </div>
+
+      <div class="px-4 text-center">
+        <h4 class="text-[1.35rem] text-ink">
+          Most Clinics
+        </h4>
+      </div>
+
+      <div class="px-4 text-center">
+        <h4 class="text-[1.35rem] text-ink">
+          Typical Agency
+        </h4>
+      </div>
+
+      <div class="px-4 pt-6 text-center">
+        <h4 class="inline-flex items-center gap-2 text-[1.35rem] text-canvas">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#34D399]"></span>
+          HOLO Build
+        </h4>
+      </div>
+    </div>
+
+    <!-- Comparison Rows -->
+    <div class="relative z-10">
+      {rows.map((row, idx) => (
+        <div
+          data-bench-row
+          style={`--row-delay: ${(idx + 1) * 70}ms`}
+          class="group relative grid grid-cols-[37%_21%_21%_21%] items-center border-t border-ink/10 opacity-0 translate-y-3 transition-all duration-300 ease-expo-out"
+        >
+          <!-- Row Highlight (scoped to light columns so the dark HOLO tile stays seamless) -->
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-y-0 left-0 -z-10 w-[79%] bg-[#E4EBE7]/85 opacity-0 transition-opacity duration-300 ease-expo-out group-hover:opacity-100"
+          ></span>
+
+          <!-- Criteria Label + Tooltip -->
+          <div class="flex items-center gap-2.5 py-5 pr-6 pl-3 text-[1.2rem] font-normal text-ink transition-transform duration-300 ease-expo-out group-hover:translate-x-1">
+            <span>{row.label}</span>
+            <span
+              tabindex="0"
+              aria-label={row.tip}
+              class="group/tip relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-ink/35 transition-colors duration-200 hover:text-ink focus-visible:text-ink"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.25" />
+                <path d="M8 7.25V11" stroke-linecap="round" />
+                <circle cx="8" cy="5.1" r="0.65" fill="currentColor" stroke="none" />
+              </svg>
+              <span
+                role="tooltip"
+                class="pointer-events-none absolute bottom-full left-1/2 z-30 mb-2.5 w-72 -translate-x-1/2 translate-y-1 rounded-xl bg-ink px-4 py-3 text-sm leading-relaxed font-normal text-canvas opacity-0 shadow-[0_12px_30px_rgba(17,17,17,0.18)] transition-all duration-200 ease-expo-out group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-visible/tip:translate-y-0 group-focus-visible/tip:opacity-100"
+              >
+                {row.tip}
+              </span>
+            </span>
+          </div>
+
+          <!-- Column 1: Most Clinics -->
+          <div class="flex items-center justify-center py-5 px-4 text-[1.1rem] text-muted">
+            <span>{row.typical.value}</span>
+          </div>
+
+          <!-- Column 2: Typical Agency -->
+          <div class="flex items-center justify-center py-5 px-4 text-[1.1rem] text-muted">
+            <span>{row.agency.value}</span>
+          </div>
+
+          <!-- Column 3: HOLO Build (Dark Highlighted Column) -->
+          <div class="flex items-center justify-center py-5 px-4 text-[1.2rem] text-canvas">
+            <svg
+              data-check-svg
+              class="h-[18px] w-[18px] text-[#34D399] transition-transform duration-300 ease-expo-out group-hover:scale-115"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              aria-label="Included"
+            >
+              <path
+                data-check-path
+                d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="stroke-dasharray: 16; stroke-dashoffset: 16;"
+              />
+            </svg>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const table = document.querySelector<HTMLElement>('[data-bench-table]');
+  if (table) {
+    const pillar = table.querySelector<HTMLElement>('[data-holo-pillar]');
+    const rows = table.querySelectorAll<HTMLElement>('[data-bench-row]');
+    const checkPaths = table.querySelectorAll<SVGPathElement>('[data-check-path]');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function revealTable() {
+      if (pillar) {
+        pillar.classList.remove('opacity-0', 'translate-y-4');
+        pillar.classList.add('opacity-100', 'translate-y-0');
+      }
+
+      rows.forEach((row) => {
+        const delay = row.style.getPropertyValue('--row-delay') || '0ms';
+        row.style.transitionDelay = prefersReduced ? '0ms' : delay;
+        row.classList.remove('opacity-0', 'translate-y-3');
+        row.classList.add('opacity-100', 'translate-y-0');
+      });
+
+      checkPaths.forEach((path, idx) => {
+        if (prefersReduced) {
+          path.style.strokeDashoffset = '0';
+        } else {
+          path.style.transition = `stroke-dashoffset 450ms cubic-bezier(0.32, 0.72, 0, 1) ${280 + idx * 70}ms`;
+          requestAnimationFrame(() => {
+            path.style.strokeDashoffset = '0';
+          });
+        }
+      });
+    }
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealTable();
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealTable();
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(table);
+    }
+  }
+</script>

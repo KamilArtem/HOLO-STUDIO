@@ -1,0 +1,418 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HoloParticles from '../components/HoloParticles.astro';
+import HeroBackground from '../components/HeroBackground.astro';
+import ServiceVisualStage from '../components/ServiceVisualStage.astro';
+import BenchmarkStage from '../components/BenchmarkStage.astro';
+import GuaranteeStage from '../components/GuaranteeStage.astro';
+import InsightsStage from '../components/InsightsStage.astro';
+
+const services = [
+  {
+    key: 'design',
+    name: 'Clinic Web Design',
+  },
+  {
+    key: 'dev',
+    name: 'Fast Custom Builds',
+  },
+  {
+    key: 'seo',
+    name: 'Local Clinic SEO',
+  },
+  {
+    key: 'geo',
+    name: 'ChatGPT & AI Search',
+  },
+  {
+    key: 'brand',
+    name: 'Clinic Branding',
+  },
+  {
+    key: 'auto',
+    name: 'AI Automations',
+  },
+];
+---
+
+<Layout>
+  <main
+    id="main-content"
+    class="relative w-full bg-[#F3F3F1] text-ink"
+  >
+    <!-- Interactive Crosshair Cursor -->
+    <div id="crosshair-layer" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true">
+      <!-- "+" Crosshair Cursor -->
+      <div
+        id="crosshair-plus"
+        class="fixed top-0 left-0 -ml-[9.5px] -mt-[9.5px] text-ink will-change-transform"
+        style="transform: translate3d(14.2vw, 102px, 0);"
+      >
+        <svg
+          id="crosshair-svg"
+          width="19"
+          height="19"
+          viewBox="0 0 16 16"
+          fill="none"
+          class="origin-center transition-transform duration-300 ease-expo-out will-change-transform"
+        >
+          <path d="M8 1V15M1 8H15" stroke="currentColor" stroke-width="1.25" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- FIRST SCREEN: HERO (Background scoped strictly to Hero only) -->
+    <div id="hero-section" class="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#F7F6F2]">
+      <div data-hero-depth class="contents-wrapper flex flex-1 flex-col justify-between will-change-transform">
+      <HeroBackground />
+      <!-- Top Navigation (100% width, max 80rem, 2rem padding) -->
+      <header class="container-global relative z-10 flex h-[96px] items-center justify-between sm:h-[108px]">
+        <!-- Left: Bespoke holo wordmark (bigger) -->
+        <a
+          href="/"
+          aria-label="holo home"
+          class="inline-flex min-h-[44px] items-center transition-opacity duration-300 ease-expo-out hover:opacity-70"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167 64" class="h-8 w-auto sm:h-9" fill="none" aria-hidden="true">
+            <path d="M 11.5 10 L 20.2 10 C 19.7 17.5 19.6 22.5 19.6 25.8 C 22.4 22.9 26.8 22.0 32.0 22.0 C 42.2 22.0 49.4 27.4 49.6 36.6 C 49.7 43.0 49.8 48.0 50.2 52 H 41.5 C 41.9 48.0 42.0 43.2 42.0 37.0 C 42.0 30.8 38.4 27.6 32.2 27.6 C 25.4 27.6 19.6 31.8 19.6 38.8 C 19.6 44.2 19.7 48.4 20.2 52 H 11.5 C 12.0 45.0 12.2 38.0 12.2 31.0 C 12.2 24.0 12.0 17.0 11.5 10 Z" fill="#111111"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M 75.5 22.0 C 87.2 22.0 94.0 27.8 94.0 37.25 C 94.0 46.7 87.2 52.5 75.5 52.5 C 63.8 52.5 57.0 46.7 57.0 37.25 C 57.0 27.8 63.8 22.0 75.5 22.0 Z M 72.86 27.40 A 9.4 10.2 -15 1 0 78.14 47.10 A 9.4 10.2 -15 1 0 72.86 27.40 Z" fill="#111111"/>
+            <path d="M 101.8 10 H 110.5 C 110.0 17.0 109.9 24.0 109.9 31.0 C 109.9 38.0 110.0 45.0 110.5 52 H 101.8 C 102.3 45.0 102.5 38.0 102.5 31.0 C 102.5 24.0 102.3 17.0 101.8 10 Z" fill="#111111"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M 136.5 22.0 C 148.2 22.0 155.0 27.8 155.0 37.25 C 155.0 46.7 148.2 52.5 136.5 52.5 C 124.8 52.5 118.0 46.7 118.0 37.25 C 118.0 27.8 124.8 22.0 136.5 22.0 Z M 133.86 27.40 A 9.4 10.2 -15 1 0 139.14 47.10 A 9.4 10.2 -15 1 0 133.86 27.40 Z" fill="#111111"/>
+          </svg>
+        </a>
+
+        <!-- Right: 1rem nav links + Let's Talk button -->
+        <nav aria-label="Primary" class="flex items-center gap-6 sm:gap-10">
+          <a
+            href="#"
+            class="hidden text-[1rem] font-normal text-ink transition-opacity duration-300 ease-expo-out hover:opacity-55 sm:inline-block"
+          >
+            Home
+          </a>
+          <a
+            href="#services"
+            class="hidden text-[1rem] font-normal text-ink transition-opacity duration-300 ease-expo-out hover:opacity-55 sm:inline-block"
+          >
+            Services
+          </a>
+          <a
+            href="#benchmark"
+            class="hidden text-[1rem] font-normal text-ink transition-opacity duration-300 ease-expo-out hover:opacity-55 sm:inline-block"
+          >
+            Compare
+          </a>
+          <a
+            href="#guarantee"
+            class="hidden text-[1rem] font-normal text-ink transition-opacity duration-300 ease-expo-out hover:opacity-55 sm:inline-block"
+          >
+            Guarantee
+          </a>
+          <a
+            href="#insights"
+            class="hidden text-[1rem] font-normal text-ink transition-opacity duration-300 ease-expo-out hover:opacity-55 sm:inline-block"
+          >
+            Insights
+          </a>
+          <a
+            href="mailto:hello@madebyholo.com"
+            class="group inline-flex min-h-[48px] items-center gap-3.5 rounded-full bg-ink py-1.5 pl-6 pr-1.5 text-[1rem] font-medium text-canvas shadow-[0_6px_20px_rgba(17,17,17,0.12)] ring-1 ring-ink/10 transition-all duration-500 ease-expo-out hover:bg-ink/90 hover:shadow-[0_10px_28px_rgba(17,17,17,0.18)] active:scale-[0.97]"
+          >
+            <span>Let's Talk</span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-canvas/15 text-[#34D399] transition-transform duration-500 ease-expo-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105">
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- Centerpiece: Interactive HOLO Particle Typography -->
+      <section
+        aria-label="Interactive HOLO hero"
+        class="container-global relative z-10 flex flex-1 flex-col items-center justify-center py-6"
+      >
+        <HoloParticles />
+      </section>
+
+      <!-- Bottom Hero Footer Row (SEO-friendly & search-intent aligned) -->
+      <section class="container-global relative z-10 flex flex-col justify-between gap-6 pb-7 sm:flex-row sm:items-end sm:pb-9">
+        <h1
+          data-enter
+          style="--enter-delay: 80ms"
+          class="text-ink"
+        >
+          Your Clinic Website<br />
+          Shouldn’t Cost You Patients
+        </h1>
+
+        <div data-enter style="--enter-delay: 180ms" class="max-w-[430px] leading-[1.5]">
+          <p class="font-medium text-ink">
+            Most private clinics pay £20k+ for a slow brochure that patients abandon in four seconds.
+          </p>
+          <p class="mt-1.5 font-normal text-muted">
+            We build instant medical websites engineered to outrank competitors on Google, Google Maps, and ChatGPT, and actually book consultations.
+          </p>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <!-- SECOND SECTION: WHAT WE DO (100% width, max 80rem, 2rem padding) -->
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      class="container-global relative z-10 flex min-h-[92dvh] flex-col justify-between py-[7rem]"
+    >
+      <!-- Top Row: (WHAT WE DO) on left + Search-Intent Statement on right -->
+      <div data-reveal style="--reveal-delay: 0ms" class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h6 class="text-ink">
+            [WHAT WE DO]
+          </h6>
+        </div>
+
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <h2 id="services-heading" class="max-w-[540px] text-ink">
+            Pretty websites don’t fill appointment books. We replace bloated clinic sites with fast platforms built to turn high intent searches into private patients.
+          </h2>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Monumental Interactive Services List on left + Unique Animated Visual on right -->
+      <div data-reveal style="--reveal-delay: 110ms" class="mt-20 grid grid-cols-1 items-end gap-12 lg:mt-28 lg:grid-cols-12">
+        <ul class="space-y-2.5 lg:col-span-6" aria-label="Agency services">
+          {services.map((service, idx) => (
+            <li>
+              <button
+                type="button"
+                data-service-btn
+                data-service-key={service.key}
+                class={`group flex w-full items-baseline gap-4 text-left text-4xl font-medium leading-[1.02] tracking-[-0.03em] transition-all duration-300 ease-expo-out sm:text-5xl lg:text-[4.35rem] ${
+                  idx === 0 ? 'text-ink' : 'text-ink/25 hover:text-ink'
+                }`}
+              >
+                <span>{service.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="lg:col-span-6 lg:flex lg:items-end lg:justify-end">
+          <ServiceVisualStage />
+        </div>
+      </div>
+    </section>
+
+    <!-- THIRD SECTION: THE PROBLEM & BENCHMARK COMPARISON -->
+    <section
+      id="benchmark"
+      aria-labelledby="benchmark-heading"
+      class="container-global relative z-10 flex min-h-[92dvh] flex-col justify-between py-[7rem]"
+    >
+      <!-- Top Row: [THE PROBLEM] on left + Diagnostic Statement on right -->
+      <div data-reveal style="--reveal-delay: 0ms" class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h6 class="text-ink">
+            [THE PROBLEM]
+          </h6>
+        </div>
+
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <h2 id="benchmark-heading" class="max-w-[540px] text-ink">
+            Google and Meta block ads on your most profitable treatments. If your mobile site stalls, or ChatGPT doesn’t know your doctors exist, you’re handing private patients to the clinic down the street.
+          </h2>
+        </div>
+      </div>
+
+      <!-- Interactive Benchmark & Live Telemetry Stage -->
+      <BenchmarkStage />
+    </section>
+
+    <!-- FOURTH SECTION: THE GUARANTEE -->
+    <section
+      id="guarantee"
+      aria-labelledby="guarantee-heading"
+      class="container-global relative z-10 flex min-h-[92dvh] flex-col justify-between py-[7rem]"
+    >
+      <!-- Top Row: [THE GUARANTEE] on left + Lead Statement on right -->
+      <div data-reveal style="--reveal-delay: 0ms" class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h6 class="text-ink">
+            [THE GUARANTEE]
+          </h6>
+        </div>
+
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <h2 id="guarantee-heading" class="max-w-[540px] text-ink">
+            You don’t pay for promises. You pay when your new clinic website is live, fast, and ready to bring in patients.
+          </h2>
+        </div>
+      </div>
+
+      <!-- Interactive Guarantee & Milestone Stage -->
+      <GuaranteeStage />
+    </section>
+
+    <!-- FIFTH SECTION: INSIGHTS (SANITY CMS) -->
+    <section
+      id="insights"
+      aria-labelledby="insights-heading"
+      class="container-global relative z-10 flex min-h-[92dvh] flex-col justify-center py-[7rem]"
+    >
+      <InsightsStage />
+    </section>
+  </main>
+
+  <script>
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const plus = document.getElementById('crosshair-plus');
+    const plusSvg = document.getElementById('crosshair-svg');
+    const cursorGlow = document.getElementById('cursor-glow');
+    const layer = document.getElementById('crosshair-layer');
+
+    if (!isFinePointer && layer) {
+      plus?.classList.add('hidden');
+    } else if (plus) {
+      let targetX = window.innerWidth * 0.142;
+      let targetY = 102;
+      let curX = targetX;
+      let curY = targetY;
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (prefersReduced) {
+            plus.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+            if (cursorGlow) cursorGlow.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+          }
+        },
+        { passive: true }
+      );
+
+      // Subtle tactile scale & rotation on interactive elements
+      document.querySelectorAll('a, button, [role="button"], [tabindex="0"]').forEach((el) => {
+        el.addEventListener('pointerenter', () => {
+          plusSvg?.classList.add('scale-125', 'rotate-45');
+        });
+        el.addEventListener('pointerleave', () => {
+          plusSvg?.classList.remove('scale-125', 'rotate-45');
+        });
+      });
+
+      if (!prefersReduced) {
+        const tick = () => {
+          curX += (targetX - curX) * 0.24;
+          curY += (targetY - curY) * 0.24;
+          plus.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+          if (cursorGlow) cursorGlow.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+
+    // Interactive services list hover/click switcher -> unique animated visual
+    const serviceBtns = document.querySelectorAll<HTMLButtonElement>('[data-service-btn]');
+    const visualPanels = document.querySelectorAll<HTMLElement>('[data-visual-panel]');
+
+    function activateService(activeBtn: HTMLButtonElement) {
+      const key = activeBtn.getAttribute('data-service-key');
+      serviceBtns.forEach((btn) => {
+        if (btn === activeBtn) {
+          btn.classList.remove('text-ink/25');
+          btn.classList.add('text-ink');
+        } else {
+          btn.classList.remove('text-ink');
+          btn.classList.add('text-ink/25');
+        }
+      });
+
+      visualPanels.forEach((panel) => {
+        const isMatch = panel.getAttribute('data-visual-panel') === key;
+        if (isMatch) {
+          panel.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+          panel.classList.add('opacity-100', 'translate-y-0');
+        } else {
+          panel.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          panel.classList.remove('opacity-100', 'translate-y-0');
+        }
+      });
+    }
+
+    serviceBtns.forEach((btn) => {
+      btn.addEventListener('pointerenter', () => activateService(btn));
+      btn.addEventListener('click', () => activateService(btn));
+    });
+
+    // Scroll-triggered staggered section reveals
+    const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Scroll-linked Hero depth exit + subtle stage parallax
+    const heroSection = document.getElementById('hero-section');
+    const heroDepth = document.querySelector<HTMLElement>('[data-hero-depth]');
+    const parallaxEls = document.querySelectorAll<HTMLElement>('[data-parallax]');
+
+    if (!prefersReduced) {
+      let scrollTicking = false;
+
+      const updateScrollMotion = () => {
+        scrollTicking = false;
+        const vh = window.innerHeight;
+        const isDesktop = window.innerWidth >= 1024;
+
+        if (heroSection && heroDepth) {
+          const heroH = heroSection.offsetHeight || vh;
+          const progress = Math.min(Math.max(window.scrollY / (heroH * 0.85), 0), 1);
+          const scale = 1 - progress * 0.024;
+          const opacity = 1 - progress * 0.65;
+          heroDepth.style.transform = `scale(${scale.toFixed(4)})`;
+          heroDepth.style.opacity = opacity.toFixed(3);
+        }
+
+        parallaxEls.forEach((el) => {
+          if (!isDesktop) {
+            el.style.transform = '';
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const shift = Math.max(-18, Math.min(18, centerOffset * -24));
+          el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+        });
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollMotion);
+          }
+        },
+        { passive: true }
+      );
+
+      updateScrollMotion();
+    }
+  </script>
+</Layout>
