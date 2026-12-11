@@ -62,8 +62,8 @@ const services = [
     </div>
 
     <!-- FIRST SCREEN: HERO (Background scoped strictly to Hero only) -->
-    <div id="hero-section" class="relative flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#F7F6F2]">
-      <div data-hero-depth class="contents-wrapper flex flex-1 flex-col justify-between will-change-transform">
+    <div id="hero-section" class="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-[#F7F6F2]">
+      <div data-hero-depth class="flex h-full flex-1 flex-col justify-between will-change-transform">
       <HeroBackground />
       <!-- Top Navigation (100% width, max 80rem, 2rem padding) -->
       <header class="container-global relative z-10 flex h-[96px] items-center justify-between sm:h-[108px]">
@@ -130,13 +130,13 @@ const services = [
       <!-- Centerpiece: Interactive HOLO Particle Typography -->
       <section
         aria-label="Interactive HOLO hero"
-        class="container-global relative z-10 flex flex-1 flex-col items-center justify-center py-6"
+        class="container-global relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center py-2"
       >
         <HoloParticles />
       </section>
 
       <!-- Bottom Hero Footer Row (SEO-friendly & search-intent aligned) -->
-      <section class="container-global relative z-10 flex flex-col justify-between gap-6 pb-7 sm:flex-row sm:items-end sm:pb-9">
+      <section class="container-global relative z-10 flex shrink-0 flex-col justify-between gap-5 pb-6 sm:flex-row sm:items-end sm:pb-8">
         <h1
           data-enter
           style="--enter-delay: 80ms"
